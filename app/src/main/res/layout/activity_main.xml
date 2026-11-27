@@ -264,4 +264,20 @@
                 android:textStyle="bold" />
         </LinearLayout>
     </RelativeLayout>
+
+    <!-- Floating Bottom-Left Gemini-Style Sparkle AI Button (Visible on Oasis, Worship, Impact) -->
+    <ImageButton
+        android:id="@+id/fab_midrar_ai"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentLeft="true"
+        android:layout_marginLeft="16dp"
+        android:layout_marginBottom="92dp"
+        android:contentDescription="مُعين مِدْرَار الذكي"
+        android:elevation="10dp"
+        android:padding="12dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_ai_sparkle" />
+
 </RelativeLayout>

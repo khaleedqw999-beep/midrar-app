@@ -68,8 +68,10 @@ public class QuranReaderDialog {
         StorageManager sm = StorageManager.getInstance(context);
         AppState state = sm.getState();
         this.currentPage = Math.max(1, Math.min(604, startPage));
-        this.fontSizeSp = (state != null && state.settings != null && state.settings.quranFontSizeSp >= 16f)
-                ? state.settings.quranFontSizeSp : 22f;
+        int swDp = context.getResources().getConfiguration().smallestScreenWidthDp;
+        float adaptiveDefault = (swDp >= 600) ? 23f : (swDp <= 360 ? 18.5f : 20f);
+        this.fontSizeSp = (state != null && state.settings != null && state.settings.quranFontSizeSp >= 16f && state.settings.quranFontSizeSp <= 28f)
+                ? Math.min(state.settings.quranFontSizeSp, adaptiveDefault + 4f) : adaptiveDefault;
     }
 
     private void open() {
@@ -196,7 +198,11 @@ public class QuranReaderDialog {
         tvQuranBody.setTextColor(textColor);
         tvQuranBody.setTextSize(fontSizeSp);
         tvQuranBody.setLineSpacing(dp(12), 1.45f);
-        tvQuranBody.setPadding(dp(22), dp(10), dp(22), dp(28));
+        int swDpPad = context.getResources().getConfiguration().smallestScreenWidthDp;
+        int qSidePad = (swDpPad >= 600)
+                ? Math.max(dp(22), (context.getResources().getDisplayMetrics().widthPixels - dp(600)) / 2)
+                : dp(22);
+        tvQuranBody.setPadding(qSidePad, dp(10), qSidePad, dp(28));
         tvQuranBody.setGravity(Gravity.CENTER_HORIZONTAL);
         tvQuranBody.setTextDirection(View.TEXT_DIRECTION_RTL);
         scrollView.addView(tvQuranBody);

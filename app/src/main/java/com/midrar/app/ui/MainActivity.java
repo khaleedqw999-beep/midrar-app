@@ -130,6 +130,7 @@ public class MainActivity extends AppCompatActivity {
     private View topHudBar;
     private View topCounterIsland;
     private View bottomNavBar;
+    private ImageButton fabMidrarAi;
     private ImageView pendingAvatarPreview;
     private ActivityResultLauncher<String> photoPickerLauncher;
     private View llCounterBadge;
@@ -158,6 +159,20 @@ public class MainActivity extends AppCompatActivity {
 
     // Eyes-Free double tap detector
     private long lastEyesFreeTapTime = 0;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        android.content.res.Configuration config = new android.content.res.Configuration(
+                newBase.getResources().getConfiguration());
+        // Clamp Android system fontScale so phones set to Large/Huge system text
+        // (Huawei, Samsung, Redmi, etc.) stay balanced, readable, and never overflow cards or Mushaf.
+        if (config.fontScale > 1.05f) {
+            config.fontScale = 1.05f;
+        } else if (config.fontScale < 0.92f) {
+            config.fontScale = 0.92f;
+        }
+        super.attachBaseContext(newBase.createConfigurationContext(config));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -246,6 +261,22 @@ public class MainActivity extends AppCompatActivity {
         btnPostRainDuaDone = findViewById(R.id.btn_post_rain_dua_done);
 
         bottomNavBar = findViewById(R.id.bottom_nav_bar);
+        fabMidrarAi = findViewById(R.id.fab_midrar_ai);
+        if (fabMidrarAi != null) {
+            float fd = getResources().getDisplayMetrics().density;
+            GradientDrawable fabBg = new GradientDrawable();
+            fabBg.setShape(GradientDrawable.OVAL);
+            fabBg.setColor(Color.parseColor("#E610261F"));
+            fabBg.setStroke((int) (1.5f * fd), Color.parseColor("#34D399"));
+            fabMidrarAi.setBackground(fabBg);
+            fabMidrarAi.setOnClickListener(v -> {
+                haptics.gentleTick();
+                MidrarAiDialog.showHeartHelper(MainActivity.this, state, suggestedDhikr -> {
+                    Toast.makeText(MainActivity.this, "🌿 ذكرك المقترح: " + suggestedDhikr, Toast.LENGTH_LONG).show();
+                    selectTab(0);
+                });
+            });
+        }
         btnNavOasis = findViewById(R.id.btn_nav_oasis);
         btnNavQuests = findViewById(R.id.btn_nav_quests);
         btnNavLeaderboard = findViewById(R.id.btn_nav_leaderboard);
@@ -340,6 +371,8 @@ public class MainActivity extends AppCompatActivity {
         if (tabLeaderboardView != null) tabLeaderboardView.setVisibility(index == 2 ? View.VISIBLE : View.GONE);
         if (tabImpactView != null) tabImpactView.setVisibility(index == 3 ? View.VISIBLE : View.GONE);
         if (tabStatsView != null) tabStatsView.setVisibility(index == 4 ? View.VISIBLE : View.GONE);
+        applyTabletSideMargins();
+        if (fabMidrarAi != null) fabMidrarAi.setVisibility((index == 0 || index == 1 || index == 3) ? View.VISIBLE : View.GONE);
 
         if (cinemaGlView != null) {
             cinemaGlView.setRenderMode(index == 0
@@ -2722,22 +2755,7 @@ public class MainActivity extends AppCompatActivity {
             });
         }
 
-        // V5.4: Midrar Spiritual AI Quick Bar ("مُعين القلب" + "مرشد الأسبوع")
-        TextView btnAiHeart = tabQuestsView.findViewById(R.id.btn_ai_heart_helper);
-        if (btnAiHeart != null) {
-            GradientDrawable hBg = new GradientDrawable();
-            hBg.setCornerRadius(16 * d);
-            hBg.setColor(Color.parseColor("#132922"));
-            hBg.setStroke((int) (1.2f * d), accent);
-            btnAiHeart.setBackground(hBg);
-            btnAiHeart.setOnClickListener(v -> {
-                haptics.gentleTick();
-                MidrarAiDialog.showHeartHelper(MainActivity.this, state, suggestedDhikr -> {
-                    Toast.makeText(MainActivity.this, "🌿 ذكرك المقترح: " + suggestedDhikr, Toast.LENGTH_LONG).show();
-                    selectTab(0);
-                });
-            });
-        }
+        // V5.4: Midrar Weekly Worship Coach Button
         TextView btnAiWeekly = tabQuestsView.findViewById(R.id.btn_ai_weekly_coach);
         if (btnAiWeekly != null) {
             GradientDrawable wBg = new GradientDrawable();
@@ -2953,6 +2971,22 @@ public class MainActivity extends AppCompatActivity {
         });
 
         parent.addView(row);
+    }
+
+
+    private void applyTabletSideMargins() {
+        int swDp = getResources().getConfiguration().smallestScreenWidthDp;
+        if (swDp < 600) return;
+        float d = getResources().getDisplayMetrics().density;
+        int screenW = getResources().getDisplayMetrics().widthPixels;
+        int maxContentPx = (int) (600 * d);
+        int sidePad = Math.max(0, (screenW - maxContentPx) / 2);
+        View[] tabs = {tabQuestsView, tabLeaderboardView, tabImpactView, tabStatsView};
+        for (View v : tabs) {
+            if (v != null && v.getPaddingLeft() != sidePad) {
+                v.setPadding(sidePad, v.getPaddingTop(), sidePad, v.getPaddingBottom());
+            }
+        }
     }
 
 }
