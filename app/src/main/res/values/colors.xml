@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Minimalist Day Mode (Crisp White & Soft Olive-Tinted Surfaces) -->
+    <color name="bg_midnight">#FAFBF9</color>
+    <color name="bg_card_dark">#FFFFFF</color>
+    <color name="bg_card_border">#E5EBE3</color>
+    <color name="bg_habit_surface">#F3F5F2</color>
+    <color name="bg_sheet">#FFFFFF</color>
+    <color name="bg_pure_black">#000000</color>
+    <color name="bg_dark_card">#151E24</color>
+
+    <!-- Brand Identity: Calm Olive Green (الأخضر الزيتوني) -->
+    <color name="emerald_300">#5C7C53</color>
+    <color name="emerald_400">#4A6741</color>
+    <color name="emerald_500">#4A6741</color>
+    <color name="emerald_600">#3A5233</color>
+    <color name="emerald_800">#2F4429</color>
+    <color name="emerald_900">#22331E</color>
+    <color name="olive_tint">#EEF3EC</color>
+
+    <!-- User-Selectable Sky Blue (نفس لون الصور المرجعية) -->
+    <color name="theme_blue_primary">#1D72D2</color>
+    <color name="theme_blue_dark">#1558A8</color>
+    <color name="theme_blue_tint">#EAF3FD</color>
+
+    <!-- User-Selectable Warm Sand / Bronze (لون مصمّم هادئ) -->
+    <color name="theme_sand_primary">#9A6B2F</color>
+    <color name="theme_sand_dark">#7B5322</color>
+    <color name="theme_sand_tint">#F8F2E8</color>
+
+    <!-- Divine Gold & Amber (Subtle, Non-Cluttering) -->
+    <color name="gold_300">#B47B2B</color>
+    <color name="gold_400">#C68A2E</color>
+    <color name="gold_500">#D99B38</color>
+    <color name="gold_600">#9A661F</color>
+
+    <!-- Warm Desert & Sand -->
+    <color name="sand_200">#F7F3EA</color>
+    <color name="sand_400">#D8B48F</color>
+    <color name="sand_600">#B48356</color>
+    <color name="sand_800">#785338</color>
+
+    <!-- Raindrop Teal & Sky -->
+    <color name="water_blue">#1D72D2</color>
+    <color name="water_glow">#1558A8</color>
+    <color name="wilted_amber">#B47B2B</color>
+
+    <!-- Text & Greys (High-Legibility Calm Charcoal) -->
+    <color name="text_primary">#182019</color>
+    <color name="text_secondary">#5A665C</color>
+    <color name="text_muted">#879289</color>
+    <color name="white">#FFFFFF</color>
+    <color name="hud_emerald">#A7C99E</color>
+    <color name="hud_gold">#F5C76B</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- Female Rose-Pink & White Palette -->
+    <color name="rose_300">#E87AA9</color>
+    <color name="rose_400">#D65A8E</color>
+    <color name="rose_500">#C8467C</color>
+    <color name="rose_600">#A53463</color>
+    <color name="rose_tint">#FDEFF5</color>
+    <color name="rose_bg_day">#FDF9FB</color>
+    <color name="rose_bg_night">#150E12</color>
+    <color name="rose_card_night">#22171D</color>
+</resources>

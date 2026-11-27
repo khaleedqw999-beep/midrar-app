@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#40FFFFFF">
+    <item>
+        <shape android:shape="rectangle">
+            <!-- Night Mode: Obsidian Black Frosted Liquid Glass Pill -->
+            <gradient
+                android:angle="270"
+                android:startColor="#CC0B1C1A"
+                android:endColor="#E0050E0D" />
+            <corners android:radius="24dp" />
+            <stroke
+                android:width="1.1dp"
+                android:color="#59FFFFFF" />
+        </shape>
+    </item>
+</ripple>

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_midnight"
+    android:layoutDirection="rtl">
+
+    <!-- Full-Bleed Content Container for Active Tab -->
+    <FrameLayout
+        android:id="@+id/fl_tab_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Flush-Anchored Non-Hiding Bottom Navigation Bar (Fixed at Screen Bottom) -->
+    <LinearLayout
+        android:id="@+id/bottom_nav_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="62dp"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/bg_dock_anchored"
+        android:elevation="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+        <!-- Tab 1: الواحة -->
+        <LinearLayout
+            android:id="@+id/btn_nav_oasis"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iv_nav_oasis"
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:src="@drawable/ic_nav_oasis"
+                android:tint="@color/emerald_400" />
+
+            <TextView
+                android:id="@+id/tv_nav_oasis"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="@string/tab_oasis"
+                android:textColor="@color/emerald_400"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Tab 2: العبادات (متابعة العبادات + مكتبة الأذكار) -->
+        <LinearLayout
+            android:id="@+id/btn_nav_quests"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iv_nav_quests"
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:src="@drawable/ic_nav_quests"
+                android:tint="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/tv_nav_quests"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="العبادات"
+                android:textColor="@color/text_secondary"
+                android:textSize="10.5sp" />
+        </LinearLayout>
+
+        <!-- Tab 3 (CENTER): التصنيف -->
+        <LinearLayout
+            android:id="@+id/btn_nav_leaderboard"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1.05"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iv_nav_leaderboard"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_nav_leaderboard"
+                android:tint="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/tv_nav_leaderboard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="التصنيف"
+                android:textColor="@color/text_secondary"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Tab 4: الأثر -->
+        <LinearLayout
+            android:id="@+id/btn_nav_impact"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iv_nav_impact"
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:src="@drawable/ic_nav_impact"
+                android:tint="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/tv_nav_impact"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="@string/tab_impact"
+                android:textColor="@color/text_secondary"
+                android:textSize="10.5sp" />
+        </LinearLayout>
+
+        <!-- Tab 5: ملفي -->
+        <LinearLayout
+            android:id="@+id/btn_nav_stats"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iv_nav_stats"
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:src="@drawable/ic_nav_stats"
+                android:tint="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/tv_nav_stats"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="@string/tab_stats"
+                android:textColor="@color/text_secondary"
+                android:textSize="10.5sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Eyes-Free Mode ("وضع السكينة") Overlay -->
+    <FrameLayout
+        android:id="@+id/fl_eyes_free_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_pure_black"
+        android:clickable="true"
+        android:elevation="24dp"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tv_eyes_free_counter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="٠"
+            android:textColor="#33FFFFFF"
+            android:textSize="88sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_eyes_free_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="90dp"
+            android:text="انقر في أي مكان أو اضغط زر الصوت للاستغفار\nانقر مرتين هنا للعودة"
+            android:textAlignment="center"
+            android:textColor="#44FFFFFF"
+            android:textSize="13sp" />
+    </FrameLayout>
+
+    <!-- Post-Rain Dua Reveal ("لحظة الإجابة بعد الغيث") Overlay -->
+    <RelativeLayout
+        android:id="@+id/fl_post_rain_dua_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F005110F"
+        android:clickable="true"
+        android:elevation="24dp"
+        android:focusable="true"
+        android:padding="28dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/post_rain_dua_header"
+                android:textColor="@color/gold_400"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/post_rain_dua_subtitle"
+                android:textAlignment="center"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <androidx.cardview.widget.CardView
+                xmlns:app="http://schemas.android.com/apk/res-auto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                app:cardBackgroundColor="@color/bg_card_dark"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="6dp">
+
+                <TextView
+                    android:id="@+id/tv_post_rain_dua_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingExtra="6dp"
+                    android:padding="24dp"
+                    android:text="اللهم ارزقني الرضا والبركة واغفر لوالدي واجعل الفردوس مستقره"
+                    android:textAlignment="center"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </androidx.cardview.widget.CardView>
+
+            <Button
+                android:id="@+id/btn_post_rain_dua_done"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_pill_emerald"
+                android:paddingStart="28dp"
+                android:paddingEnd="28dp"
+                android:text="آمين 🤲"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </RelativeLayout>
+</RelativeLayout>

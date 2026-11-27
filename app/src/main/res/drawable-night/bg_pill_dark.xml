@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#33FFFFFF">
+    <item>
+        <shape android:shape="rectangle">
+            <!-- Night Mode Frosted Dark Pill -->
+            <gradient
+                android:angle="270"
+                android:startColor="#B30C1B19"
+                android:centerColor="#CC081412"
+                android:endColor="#D9050E0D" />
+            <corners android:radius="22dp" />
+            <stroke
+                android:width="1dp"
+                android:color="#55FFFFFF" />
+        </shape>
+    </item>
+</ripple>

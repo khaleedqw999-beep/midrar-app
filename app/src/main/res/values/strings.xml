@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مدرار</string>
+    <string name="widget_name">واحة مدرار</string>
+    <string name="widget_description">متابعة سُقيا واحتك واستغفارك اليومي مباشرة من شاشتك الرئيسية</string>
+
+    <!-- Quranic Verse for Dedication -->
+    <string name="quran_verse_midrar">﴿فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا ۝ يُرْسِلِ السَّمَاءَ عَلَيْكُم مِّدْرَارًا ۝ وَيُمْدِدْكُم بِأَمْوَالٍ وَبَنِينَ وَيَجْعَل لَّكُمْ جَنَّاتٍ وَيَجْعَل لَّكُمْ أَنْهَارًا﴾</string>
+    <string name="dedication_title">صدقة جارية</string>
+    <string name="dedication_body">هذا التطبيق صدقة جارية عن روح والدي المتوفى الدكتور وليد الفقيه رحمه الله وأسكنه الفردوس الأعلى من الجنة.. لا تنسوه من صالح دعائكم بالرحمة والمغفرة.</string>
+    <string name="amen_button">آمين.. تقبل الله</string>
+
+    <!-- Tabs -->
+    <string name="tab_oasis">الواحة</string>
+    <string name="tab_quests">الأذكار</string>
+    <string name="tab_impact">الأثر</string>
+    <string name="tab_stats">ملفي</string>
+
+    <!-- Main Screen -->
+    <string name="streak_label">سلسلة الأيام</string>
+    <string name="raindrops_label">قطرات الغيث</string>
+    <string name="daily_goal_label">سُقيا اليوم</string>
+    <string name="mindful_warning">تمهّل.. الاستغفار بحضور قلب وسكينة</string>
+    <string name="wilted_banner">واحتك تشتاق للغيث.. ٣٣ استغفارة تحييها من جديد</string>
+    <string name="flow_state_active">الغيث المدرار جاری 🌧️</string>
+    <string name="volume_button_pill">وضع زر الصوت</string>
+    <string name="eyes_free_pill">وضع السكينة</string>
+    <string name="intention_pill">انْوِ دعوة لهذه الجلسة 🤲</string>
+
+    <!-- Post Rain Dua -->
+    <string name="post_rain_dua_header">لحظة إجابة بعد الغيث 🌧️</string>
+    <string name="post_rain_dua_subtitle">قد استغفرت وسقيت واحتك.. ارفع يديك وادعُ ربك بيقين تام</string>
+    <string name="post_rain_dua_button">آمين.. تم الدعاء 🤲</string>
+
+    <!-- Notifications -->
+    <string name="channel_wilt_name">تنبيهات ذبول الواحة</string>
+    <string name="channel_wilt_desc">تنبيهات رقيقة لحماية واحتك من الجفاف بعد غياب</string>
+    <string name="channel_streak_name">حماية السلسلة اليومية</string>
+    <string name="channel_streak_desc">تذكير مسائي ذكي لإكمال سُقيا يومك والحفاظ على استقامتك</string>
+    <string name="channel_blessed_name">أوقات البركة والسحر</string>
+    <string name="channel_blessed_desc">تذكير وقت السحر والجمعة لذكر الله المستحب</string>
+
+    <!-- Backup -->
+    <string name="backup_success">تم استعادة نسختك الاحتياطية بنجاح ✨</string>
+    <string name="backup_invalid">ملف النسخ الاحتياطي غير صالح</string>
+</resources>

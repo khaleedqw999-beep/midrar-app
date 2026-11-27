@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Midrar" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/noto_sans_arabic</item>
+        <item name="fontFamily">@font/noto_sans_arabic</item>
+        <item name="colorPrimary">@color/emerald_500</item>
+        <item name="colorPrimaryVariant">@color/emerald_600</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/gold_400</item>
+        <item name="colorSecondaryVariant">@color/gold_500</item>
+        <item name="colorOnSecondary">@color/bg_midnight</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/bg_midnight</item>
+    </style>
+
+    <style name="Theme.Midrar.Female" parent="Theme.Midrar">
+        <item name="colorPrimary">@color/rose_500</item>
+        <item name="colorPrimaryVariant">@color/rose_600</item>
+        <item name="colorSecondary">@color/rose_400</item>
+        <item name="android:windowBackground">@color/rose_bg_night</item>
+    </style>
+
+    <style name="DialogAnimation">
+        <item name="android:windowEnterAnimation">@android:anim/fade_in</item>
+        <item name="android:windowExitAnimation">@android:anim/fade_out</item>
+    </style>
+</resources>

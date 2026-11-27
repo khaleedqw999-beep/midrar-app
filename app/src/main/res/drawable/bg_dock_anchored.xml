@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Subtle top rounded hairline border -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/bg_card_border" />
+            <corners
+                android:topLeftRadius="24dp"
+                android:topRightRadius="24dp"
+                android:bottomLeftRadius="0dp"
+                android:bottomRightRadius="0dp" />
+        </shape>
+    </item>
+    <!-- Clean crisp white docked bar with soft rounded top corners -->
+    <item android:top="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#FCFFFFFF" />
+            <corners
+                android:topLeftRadius="23dp"
+                android:topRightRadius="23dp"
+                android:bottomLeftRadius="0dp"
+                android:bottomRightRadius="0dp" />
+        </shape>
+    </item>
+</layer-list>

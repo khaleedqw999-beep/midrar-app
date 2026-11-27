@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Minimalist Night Mode (Calm Charcoal-Olive Obsidian) -->
+    <color name="bg_midnight">#0E1311</color>
+    <color name="bg_card_dark">#161D1A</color>
+    <color name="bg_card_border">#25302B</color>
+    <color name="bg_habit_surface">#1C2421</color>
+    <color name="bg_sheet">#141A17</color>
+    <color name="bg_pure_black">#000000</color>
+    <color name="bg_dark_card">#1D272E</color>
+
+    <!-- Calm Luminous Sage-Olive for Night -->
+    <color name="emerald_300">#A3C799</color>
+    <color name="emerald_400">#8AB57F</color>
+    <color name="emerald_500">#6F9C65</color>
+    <color name="emerald_600">#567F4D</color>
+    <color name="emerald_800">#3B5B34</color>
+    <color name="emerald_900">#283F23</color>
+    <color name="olive_tint">#1E2A1E</color>
+
+    <!-- User-Selectable Sky Blue (Night) -->
+    <color name="theme_blue_primary">#4DA3FF</color>
+    <color name="theme_blue_dark">#2B7DE0</color>
+    <color name="theme_blue_tint">#162436</color>
+
+    <!-- User-Selectable Warm Sand (Night) -->
+    <color name="theme_sand_primary">#D4A35C</color>
+    <color name="theme_sand_dark">#B08240</color>
+    <color name="theme_sand_tint">#292218</color>
+
+    <!-- Divine Gold & Amber -->
+    <color name="gold_300">#F5D996</color>
+    <color name="gold_400">#E5B95C</color>
+    <color name="gold_500">#D4A244</color>
+    <color name="gold_600">#B3832E</color>
+
+    <!-- Warm Desert & Sand -->
+    <color name="sand_200">#F7EEDD</color>
+    <color name="sand_400">#D8B48F</color>
+    <color name="sand_600">#B48356</color>
+    <color name="sand_800">#785338</color>
+
+    <!-- Raindrop Teal & Sky -->
+    <color name="water_blue">#4DA3FF</color>
+    <color name="water_glow">#2B7DE0</color>
+    <color name="wilted_amber">#CA8A04</color>
+
+    <!-- Text & Greys -->
+    <color name="text_primary">#F0F4F1</color>
+    <color name="text_secondary">#9AA79E</color>
+    <color name="text_muted">#6D7A71</color>
+    <color name="white">#FFFFFF</color>
+    <color name="hud_emerald">#A3C799</color>
+    <color name="hud_gold">#F5D996</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- Female Rose-Pink Palette -->
+    <color name="rose_300">#F48FB1</color>
+    <color name="rose_400">#EC6FA0</color>
+    <color name="rose_500">#DB5087</color>
+    <color name="rose_600">#BE3A6E</color>
+    <color name="rose_tint">#2B1922</color>
+    <color name="rose_bg_day">#FDF9FB</color>
+    <color name="rose_bg_night">#150E12</color>
+    <color name="rose_card_night">#22171D</color>
+</resources>

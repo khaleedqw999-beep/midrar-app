@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_midnight"
+    android:layoutDirection="rtl">
+
+    <!-- Full-Bleed 9:16 Hardware-Accelerated OpenGL ES 2.0 Oasis Engine -->
+    <com.midrar.app.cinema.CinemaGLSurfaceView
+        android:id="@+id/cinema_gl_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Minimalist Floating Top HUD Bar (White Frosted Glass in Day, Obsidian in Night) -->
+    <RelativeLayout
+        android:id="@+id/top_hud_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:paddingEnd="14dp"
+        android:paddingStart="14dp"
+        android:paddingTop="32dp">
+
+        <!-- Start Controls: Audio + Voice Dhikr + Eyes-Free -->
+        <LinearLayout
+            android:id="@+id/ll_top_actions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btn_toggle_audio"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_oasis_hud_pill"
+                android:contentDescription="صوت الغيث"
+                android:elevation="4dp"
+                android:padding="7dp"
+                android:src="@drawable/ic_sound_on"
+                android:tint="@color/gold_400" />
+
+            <TextView
+                android:id="@+id/btn_toggle_voice_dhikr"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_oasis_hud_pill"
+                android:contentDescription="الذكر الصوتي التلقائي"
+                android:elevation="4dp"
+                android:gravity="center"
+                android:text="🎙️"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/btn_enter_eyes_free"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_oasis_hud_pill"
+                android:elevation="4dp"
+                android:gravity="center"
+                android:text="🌙"
+                android:textSize="14sp" />
+
+            <!-- Hidden compatibility views -->
+            <TextView
+                android:id="@+id/btn_toggle_volume_mode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tv_hud_raindrops"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- End: Streak & Daily Goal Pills -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_hud_goal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_oasis_hud_pill"
+                android:elevation="4dp"
+                android:paddingBottom="6dp"
+                android:paddingEnd="12dp"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp"
+                android:text="🌱 ٠ / ١٠٠"
+                android:textColor="@color/emerald_400"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_hud_streak"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_oasis_hud_pill"
+                android:elevation="4dp"
+                android:paddingBottom="5dp"
+                android:paddingEnd="10dp"
+                android:paddingStart="10dp"
+                android:paddingTop="5dp"
+                android:text="🔥 ١ يوم"
+                android:textColor="@color/gold_400"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <!-- Compact Floating Liquid Glass Capsule (White Frosted in Day, Black Frosted in Night) -->
+    <LinearLayout
+        android:id="@+id/top_counter_island"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/top_hud_bar"
+        android:layout_marginEnd="14dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_oasis_hud_pod"
+        android:elevation="6dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingBottom="9dp"
+        android:paddingEnd="12dp"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp">
+
+        <!-- Row 1: Dhikr Formula & Virtue Button + Rolling Counter -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tv_selected_formula_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill_emerald"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:maxWidth="230dp"
+                    android:paddingBottom="8dp"
+                    android:paddingEnd="15dp"
+                    android:paddingStart="15dp"
+                    android:paddingTop="8dp"
+                    android:text="أَسْتَغْفِرُ اللَّهَ ▾"
+                    android:textColor="@color/white"
+                    android:textSize="15.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_btn_dhikr_info"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_oasis_hud_pill"
+                    android:gravity="center"
+                    android:text="ⓘ"
+                    android:textColor="@color/gold_400"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Compact Rolling Counter Badge -->
+            <LinearLayout
+                android:id="@+id/ll_counter_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_oasis_hud_pill"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingBottom="6dp"
+                android:paddingEnd="14dp"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="4dp"
+                    android:text="💧"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tv_oasis_counter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="٠"
+                    android:textColor="@color/text_primary"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- Row 2: Clean 1-line Stage Progress -->
+        <TextView
+            android:id="@+id/tv_stage_progress_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="🏜️ أرض تنتظر الغيث.. استغفر لتنبت البذرة"
+            android:textColor="@color/emerald_400"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Centered Notifications & Voice Listening Banners -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/top_counter_island"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingTop="6dp">
+
+        <TextView
+            android:id="@+id/tv_friday_salawat_pill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_pill_gold"
+            android:elevation="4dp"
+            android:paddingBottom="4dp"
+            android:paddingEnd="14dp"
+            android:paddingStart="14dp"
+            android:paddingTop="4dp"
+            android:text="✨ جمعة مباركة — أكثر من الصلاة على النبي ﷺ"
+            android:textColor="@color/gold_400"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tv_voice_dhikr_banner"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_emerald"
+            android:elevation="4dp"
+            android:paddingBottom="4dp"
+            android:paddingEnd="12dp"
+            android:paddingStart="12dp"
+            android:paddingTop="4dp"
+            android:text="🎙️ أستمع للذكر.. تكلّم وسيُحسب تلقائياً"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tv_mindful_spam_pill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_oasis_hud_pill"
+            android:elevation="4dp"
+            android:paddingBottom="4dp"
+            android:paddingEnd="12dp"
+            android:paddingStart="12dp"
+            android:paddingTop="4dp"
+            android:text="@string/mindful_warning"
+            android:textColor="@color/gold_400"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tv_wilted_banner"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_oasis_hud_pill"
+            android:elevation="4dp"
+            android:paddingBottom="4dp"
+            android:paddingEnd="12dp"
+            android:paddingStart="12dp"
+            android:paddingTop="4dp"
+            android:text="@string/wilted_banner"
+            android:textColor="@color/gold_400"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tv_flow_state_banner"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_pill_emerald"
+            android:elevation="4dp"
+            android:paddingBottom="4dp"
+            android:paddingEnd="12dp"
+            android:paddingStart="12dp"
+            android:paddingTop="4dp"
+            android:text="غيث مدرار جارٍ 🌧️"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Minimalist Floating Intention Pill (White Frosted in Day, Black Frosted in Night) -->
+    <TextView
+        android:id="@+id/tv_active_intention_pill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="96dp"
+        android:background="@drawable/bg_oasis_hud_pill"
+        android:elevation="6dp"
+        android:paddingBottom="7dp"
+        android:paddingEnd="18dp"
+        android:paddingStart="18dp"
+        android:paddingTop="7dp"
+        android:text="انْوِ دعوة لهذه الجلسة 🤲"
+        android:textColor="@color/emerald_400"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+</RelativeLayout>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+
+    <!-- Smooth Rounded Squircle Olive-Emerald Background (r=240) -->
+    <path android:pathData="M240,0 H784 A240,240 0 0,1 1024,240 V784 A240,240 0 0,1 784,1024 H240 A240,240 0 0,1 0,784 V240 A240,240 0 0,1 240,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="1024"
+                android:endY="1024"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#FF4A6741" android:offset="0.0" />
+                <item android:color="#FF283D23" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle Soft Inner Rim Highlight -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M244,18 H780 A226,226 0 0,1 1006,244 V780 A226,226 0 0,1 780,1006 H244 A226,226 0 0,1 18,780 V244 A226,226 0 0,1 244,18 Z"
+        android:strokeAlpha="0.22"
+        android:strokeColor="#FFF5E6C8"
+        android:strokeWidth="12" />
+
+    <!-- Geometric Arabic Wordmark: مدرار -->
+    <group
+        android:scaleX="0.225"
+        android:scaleY="0.225"
+        android:translateX="512"
+        android:translateY="522">
+        <group
+            android:translateX="-1206.0"
+            android:translateY="394.5">
+            <path
+                android:fillColor="#FFFAF9F6"
+                android:pathData="M144,240 Q93,240 50.0,228.0 Q7,216 -40,184 L20,87 Q46,104 66.5,110.0 Q87,116 115,116 Q155,116 179.5,85.5 Q204,55 204,9 V-495 H353 V16 Q353,84 327.0,134.5 Q301,185 254.5,212.5 Q208,240 144,240 Z" />
+            <path
+                android:fillColor="#FFFAF9F6"
+                android:pathData="M538,-760 H687 V0 H538 Z" />
+            <path
+                android:fillColor="#FFFAF9F6"
+                android:pathData="M938,-641 L1172,-728 V-664 L938,-576 Z" />
+            <path
+                android:fillColor="#FFFAF9F6"
+                android:pathData="M931,240 Q880,240 837.0,228.0 Q794,216 747,184 L807,87 Q833,104 853.5,110.0 Q874,116 902,116 Q942,116 966.5,85.5 Q991,55 991,9 V-495 H1140 V16 Q1140,84 1114.0,134.5 Q1088,185 1041.5,212.5 Q995,240 931,240 Z" />
+            <path
+                android:fillColor="#FFFAF9F6"
+                android:pathData="M1370,-660 Q1320,-660 1290.5,-688.5 Q1261,-717 1261,-765 Q1261,-813 1290.5,-841.5 Q1320,-870 1370,-870 Q1419,-870 1450.5,-841.5 Q1482,-813 1482,-766 Q1482,-719 1451.5,-689.5 Q1421,-660 1370,-660 Z M1370,-721 Q1390,-721 1402.0,-732.5 Q1414,-744 1414,-765 Q1414,-785 1402.0,-797.0 Q1390,-809 1370,-809 Q1350,-809 1338.0,-797.0 Q1326,-785 1326,-765 Q1326,-744 1337.0,-732.5 Q1348,-721 1370,-721 Z" />
+            <path
+                android:fillColor="#FFFAF9F6"
+                android:pathData="M1270,-120 H1604 Q1594,-166 1581.5,-203.5 Q1569,-241 1554,-269 Q1524,-326 1478.5,-367.5 Q1433,-409 1367,-436 L1423,-576 Q1511,-541 1576.0,-480.5 Q1641,-420 1685.0,-331.0 Q1729,-242 1754,-120 H1885 Q1890,-120 1890,-116 V-5 Q1890,0 1885,0 H1270 Z" />
+            <path
+                android:fillColor="#FFFAF9F6"
+                android:pathData="M2017,175 L2251,88 V152 L2017,240 Z" />
+            <path
+                android:fillColor="#FFFAF9F6"
+                android:pathData="M1875,0 Q1870,0 1870,-5 V-116 Q1870,-120 1875,-120 H1988 Q1975,-151 1968.0,-185.5 Q1961,-220 1961,-258 Q1961,-301 1975.5,-351.5 Q1990,-402 2012,-438 Q2060,-466 2114.5,-480.5 Q2169,-495 2210,-495 Q2244,-495 2275.0,-487.5 Q2306,-480 2334,-466 Q2390,-437 2421.0,-383.5 Q2452,-330 2452,-259 Q2452,-221 2443.5,-187.0 Q2435,-153 2417,-124 Q2380,-65 2317.5,-32.5 Q2255,0 2179,0 Z M2099,-237 Q2099,-212 2105.0,-182.5 Q2111,-153 2122,-120 H2160 Q2200,-120 2232.0,-138.5 Q2264,-157 2283.0,-189.0 Q2302,-221 2302,-259 Q2302,-312 2276.0,-343.5 Q2250,-375 2207,-375 Q2185,-375 2161.5,-368.0 Q2138,-361 2114,-347 Q2107,-321 2103.0,-293.5 Q2099,-266 2099,-237 Z" />
+            <path
+                android:fillColor="#FFE2BE8A"
+                android:pathData="M612.5,-1029 C612.5,-1029 540.5,-951.8 540.5,-887 A72,72 0 0,0 684.5,-887 C684.5,-951.8 612.5,-1029 612.5,-1029 Z" />
+        </group>
+    </group>
+</vector>
