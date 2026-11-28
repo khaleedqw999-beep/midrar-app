@@ -2755,7 +2755,7 @@ public class MainActivity extends AppCompatActivity {
             });
         }
 
-        // V5.4: Midrar Weekly Worship Coach Button
+        // V5.4: Midrar Weekly Worship Coach ("مرشد الأسبوع" — Heart Helper moved to floating sparkle button)
         TextView btnAiWeekly = tabQuestsView.findViewById(R.id.btn_ai_weekly_coach);
         if (btnAiWeekly != null) {
             GradientDrawable wBg = new GradientDrawable();
