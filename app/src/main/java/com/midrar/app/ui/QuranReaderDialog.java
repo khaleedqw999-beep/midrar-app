@@ -197,7 +197,10 @@ public class QuranReaderDialog {
         tvQuranBody = new TextView(context);
         tvQuranBody.setTextColor(textColor);
         tvQuranBody.setTextSize(fontSizeSp);
-        tvQuranBody.setLineSpacing(dp(12), 1.45f);
+        tvQuranBody.setLineSpacing(dp(16), 1.65f);
+        try {
+            tvQuranBody.setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/quran_mushaf.ttf"));
+        } catch (Exception ignored) {}
         int swDpPad = context.getResources().getConfiguration().smallestScreenWidthDp;
         int qSidePad = (swDpPad >= 600)
                 ? Math.max(dp(22), (context.getResources().getDisplayMetrics().widthPixels - dp(600)) / 2)
@@ -325,7 +328,7 @@ public class QuranReaderDialog {
 
                 if (a.surahNumber != 1 && a.surahNumber != 9) {
                     String basmala = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
-                    if (!a.text.startsWith(basmala)) {
+                    if (true) {
                         int bStart = ssb.length();
                         ssb.append(basmala).append("\n");
                         ssb.setSpan(new RelativeSizeSpan(0.92f), bStart, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -333,7 +336,17 @@ public class QuranReaderDialog {
                 }
             }
             lastSurah = a.surahNumber;
-            ssb.append(a.text).append(" ");
+            String cleanAyah = a.text;
+            if (a.numberInSurah == 1 && a.surahNumber != 1 && a.surahNumber != 9) {
+                String[] bvs = {"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"};
+                for (String bv : bvs) {
+                    if (cleanAyah.startsWith(bv)) {
+                        cleanAyah = cleanAyah.substring(bv.length()).trim();
+                        break;
+                    }
+                }
+            }
+            ssb.append(cleanAyah).append(" ");
             int numStart = ssb.length();
             ssb.append("﴿").append(QuranRepository.toArabicDigits(a.numberInSurah)).append("﴾ ");
             ssb.setSpan(new ForegroundColorSpan(accentColor), numStart, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
