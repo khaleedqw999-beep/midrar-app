@@ -15,3 +15,15 @@ else:
     with open(TARGET, "wb") as f:
         f.write(data)
     print(f"Saved offline Quran asset: {TARGET} ({len(data)/1024/1024:.2f} MB)")
+
+# Also download authentic KFGQPC Uthman Taha Naskh Bold Mushaf font
+try:
+    import os as _os, urllib.request as _ur
+    _fdir = _os.path.join("app", "src", "main", "assets", "fonts")
+    _os.makedirs(_fdir, exist_ok=True)
+    _fout = _os.path.join(_fdir, "UthmanTahaNaskhBold.ttf")
+    if not _os.path.isfile(_fout):
+        _ur.urlretrieve("https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/fonts/uthman-tn1-b-ver10.ttf", _fout)
+        print("Downloaded KFGQPC Uthman Taha Naskh Bold font:", _fout)
+except Exception as _e:
+    print("Optional UthmanicHafs font download skipped (fallback bundled):", _e)

@@ -3,6 +3,7 @@ package com.midrar.app.ui;
 import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
@@ -197,10 +198,17 @@ public class QuranReaderDialog {
         tvQuranBody = new TextView(context);
         tvQuranBody.setTextColor(textColor);
         tvQuranBody.setTextSize(fontSizeSp);
-        tvQuranBody.setLineSpacing(dp(16), 1.65f);
+        tvQuranBody.setLineSpacing(dp(18), 1.85f);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            tvQuranBody.setLetterSpacing(0f);
+        }
         try {
-            tvQuranBody.setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/quran_mushaf.ttf"));
-        } catch (Exception ignored) {}
+            tvQuranBody.setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/UthmanTahaNaskhBold.ttf"));
+        } catch (Exception e1) {
+            try {
+                tvQuranBody.setTypeface(Typeface.createFromAsset(context.getAssets(), "fonts/quran_mushaf.ttf"));
+            } catch (Exception ignored) {}
+        }
         int swDpPad = context.getResources().getConfiguration().smallestScreenWidthDp;
         int qSidePad = (swDpPad >= 600)
                 ? Math.max(dp(22), (context.getResources().getDisplayMetrics().widthPixels - dp(600)) / 2)
@@ -338,11 +346,23 @@ public class QuranReaderDialog {
             lastSurah = a.surahNumber;
             String cleanAyah = a.text;
             if (a.numberInSurah == 1 && a.surahNumber != 1 && a.surahNumber != 9) {
-                String[] bvs = {"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"};
-                for (String bv : bvs) {
-                    if (cleanAyah.startsWith(bv)) {
-                        cleanAyah = cleanAyah.substring(bv.length()).trim();
-                        break;
+                String[] ws = cleanAyah.trim().split("\\s+");
+                if (ws.length >= 5) {
+                    String[] exp = {"بسم", "الله", "الرحمن", "الرحيم"};
+                    boolean match = true;
+                    for (int wi = 0; wi < 4; wi++) {
+                        String norm = ws[wi]
+                                .replaceAll("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]", "")
+                                .replace('ٱ', 'ا');
+                        if (!exp[wi].equals(norm)) { match = false; break; }
+                    }
+                    if (match) {
+                        StringBuilder rem = new StringBuilder();
+                        for (int wi = 4; wi < ws.length; wi++) {
+                            if (wi > 4) rem.append(" ");
+                            rem.append(ws[wi]);
+                        }
+                        cleanAyah = rem.toString();
                     }
                 }
             }
