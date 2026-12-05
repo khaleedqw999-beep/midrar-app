@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.widget.RemoteViews;
 import com.midrar.app.R;
+import com.midrar.app.audio.BackgroundVoiceDhikrService;
 import com.midrar.app.audio.NativeHaptics;
 import com.midrar.app.data.AppState;
 import com.midrar.app.data.StorageManager;
@@ -19,6 +20,7 @@ public class MidrarOasisWidgetProvider extends AppWidgetProvider {
 
     public static final String ACTION_QUICK_DHIKR = "com.midrar.app.widget.ACTION_QUICK_DHIKR";
     public static final String ACTION_NEXT_DHIKR = "com.midrar.app.widget.ACTION_NEXT_DHIKR";
+    public static final String ACTION_TOGGLE_BG_VOICE = "com.midrar.app.widget.ACTION_TOGGLE_BG_VOICE";
 
     private static final String PREFS_WIDGET = "midrar_widget_prefs";
     private static final String KEY_DHIKR_IDX = "widget_dhikr_idx";
@@ -62,6 +64,15 @@ public class MidrarOasisWidgetProvider extends AppWidgetProvider {
             SharedPreferences prefs = context.getSharedPreferences(PREFS_WIDGET, Context.MODE_PRIVATE);
             int idx = (prefs.getInt(KEY_DHIKR_IDX, 0) + 1) % WIDGET_DHIKRS.length;
             prefs.edit().putInt(KEY_DHIKR_IDX, idx).apply();
+            updateAllWidgets(context);
+        } else if (ACTION_TOGGLE_BG_VOICE.equals(intent.getAction())) {
+            if (BackgroundVoiceDhikrService.isRunning()) {
+                BackgroundVoiceDhikrService.stopService(context);
+            } else {
+                Intent bridge = new Intent(context, com.midrar.app.ui.VoiceToggleBridgeActivity.class);
+                bridge.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                context.startActivity(bridge);
+            }
             updateAllWidgets(context);
         }
     }
@@ -129,6 +140,17 @@ public class MidrarOasisWidgetProvider extends AppWidgetProvider {
         PendingIntent nextPi = PendingIntent.getBroadcast(
                 context, 702, nextIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         views.setOnClickPendingIntent(R.id.btn_widget_next_dhikr, nextPi);
+
+        // Background Voice Dhikr toggle button on Home Screen
+        boolean bgRunning = BackgroundVoiceDhikrService.isRunning();
+        views.setTextViewText(R.id.btn_widget_bg_voice, bgRunning ? "🟢 يستمع.." : "🎙️ بالخلفية");
+        views.setInt(R.id.btn_widget_bg_voice, "setBackgroundResource",
+                bgRunning ? R.drawable.bg_pill_emerald : R.drawable.bg_oasis_hud_pill);
+        Intent bgVoiceIntent = new Intent(context, MidrarOasisWidgetProvider.class);
+        bgVoiceIntent.setAction(ACTION_TOGGLE_BG_VOICE);
+        PendingIntent bgVoicePi = PendingIntent.getBroadcast(
+                context, 703, bgVoiceIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        views.setOnClickPendingIntent(R.id.btn_widget_bg_voice, bgVoicePi);
 
         // Tap anywhere else on widget opens MainActivity directly
         Intent openIntent = new Intent(context, MainActivity.class);

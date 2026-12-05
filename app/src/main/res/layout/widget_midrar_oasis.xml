@@ -115,6 +115,21 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/btn_widget_bg_voice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_oasis_hud_pill"
+            android:paddingBottom="7dp"
+            android:paddingEnd="10dp"
+            android:paddingStart="10dp"
+            android:paddingTop="7dp"
+            android:text="🎙️ بالخلفية"
+            android:textColor="@color/white"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+
+        <TextView
             android:id="@+id/btn_widget_quick_dhikr"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

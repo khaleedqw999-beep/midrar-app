@@ -14,6 +14,9 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <!-- Required on Android 11+ (API 30+) to bind Android's native SpeechRecognizer service -->
     <queries>
@@ -42,6 +45,18 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".ui.VoiceToggleBridgeActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <service
+            android:name=".audio.BackgroundVoiceDhikrService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
         <!-- Alarm Receiver for Scheduled Wilting & Streak Notifications -->
         <receiver
             android:name=".notifications.MidrarAlarmReceiver"
@@ -67,6 +82,7 @@
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.midrar.app.widget.ACTION_QUICK_DHIKR" />
                 <action android:name="com.midrar.app.widget.ACTION_NEXT_DHIKR" />
+                <action android:name="com.midrar.app.widget.ACTION_TOGGLE_BG_VOICE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

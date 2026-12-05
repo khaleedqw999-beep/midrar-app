@@ -239,6 +239,24 @@
         android:paddingTop="6dp">
 
         <TextView
+            android:id="@+id/btn_bg_voice_dhikr"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_oasis_hud_pill"
+            android:clickable="true"
+            android:elevation="4dp"
+            android:focusable="true"
+            android:paddingBottom="5dp"
+            android:paddingEnd="14dp"
+            android:paddingStart="14dp"
+            android:paddingTop="5dp"
+            android:text="🎙️ الذكر بالخلفية"
+            android:textColor="@color/white"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+
+        <TextView
             android:id="@+id/tv_friday_salawat_pill"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

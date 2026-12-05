@@ -1,10 +1,12 @@
 package com.midrar.app.ui;
 
 import android.Manifest;
+import android.content.BroadcastReceiver;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.content.pm.PackageManager;
@@ -54,6 +56,7 @@ import androidx.dynamicanimation.animation.DynamicAnimation;
 import androidx.dynamicanimation.animation.SpringAnimation;
 import androidx.dynamicanimation.animation.SpringForce;
 import com.midrar.app.R;
+import com.midrar.app.audio.BackgroundVoiceDhikrService;
 import com.midrar.app.audio.NativeHaptics;
 import com.midrar.app.audio.ProceduralAudioEngine;
 import com.midrar.app.audio.VoiceDhikrEngine;
@@ -95,6 +98,7 @@ public class MainActivity extends AppCompatActivity {
     private VoiceDhikrEngine voiceDhikrEngine;
     private static final int REQ_RECORD_AUDIO = 102;
     private static final int REQ_LOCATION = 104;
+    private static final int REQ_BG_VOICE_PERMS = 105;
     private AppState state;
 
     // Main UI Containers & Overlays
@@ -140,7 +144,20 @@ public class MainActivity extends AppCompatActivity {
     private int systemBottomInsetPx = 0;
     private TextView tvHudStreak, tvHudRaindrops, tvHudGoal;
     private ImageButton btnToggleAudio;
-    private TextView btnToggleVolumeMode, btnEnterEyesFree, btnToggleVoiceDhikr, tvVoiceDhikrBanner, tvFridaySalawatPill;
+    private TextView btnToggleVolumeMode, btnEnterEyesFree, btnToggleVoiceDhikr, btnBgVoiceDhikr, tvVoiceDhikrBanner, tvFridaySalawatPill;
+    private boolean bgVoiceReceiverRegistered = false;
+    private final BroadcastReceiver bgVoiceReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (intent == null || intent.getAction() == null) return;
+            if (BackgroundVoiceDhikrService.ACTION_VOICE_DHIKR_COUNTED.equals(intent.getAction())) {
+                state = storageManager.getState();
+                updateOasisTab();
+            } else if (BackgroundVoiceDhikrService.ACTION_BG_VOICE_STATE_CHANGED.equals(intent.getAction())) {
+                updateBgVoiceButton();
+            }
+        }
+    };
     private TextView tvMindfulSpamPill, tvWiltedBanner, tvFlowStateBanner, tvActiveIntentionPill;
     private TextView tvSelectedFormulaPill, tvBtnDhikrInfo, tvOasisCounter, tvStageProgressLabel;
 
@@ -427,6 +444,7 @@ public class MainActivity extends AppCompatActivity {
         btnToggleVolumeMode = tabOasisView.findViewById(R.id.btn_toggle_volume_mode);
         btnEnterEyesFree = tabOasisView.findViewById(R.id.btn_enter_eyes_free);
         btnToggleVoiceDhikr = tabOasisView.findViewById(R.id.btn_toggle_voice_dhikr);
+        btnBgVoiceDhikr = tabOasisView.findViewById(R.id.btn_bg_voice_dhikr);
         tvVoiceDhikrBanner = tabOasisView.findViewById(R.id.tv_voice_dhikr_banner);
         tvFridaySalawatPill = tabOasisView.findViewById(R.id.tv_friday_salawat_pill);
         tvMindfulSpamPill = tabOasisView.findViewById(R.id.tv_mindful_spam_pill);
@@ -468,6 +486,10 @@ public class MainActivity extends AppCompatActivity {
         btnEnterEyesFree.setOnClickListener(v -> enterEyesFreeMode());
         if (btnToggleVoiceDhikr != null) {
             btnToggleVoiceDhikr.setOnClickListener(v -> toggleVoiceDhikrListening());
+        }
+        if (btnBgVoiceDhikr != null) {
+            btnBgVoiceDhikr.setOnClickListener(v -> toggleBgVoiceDhikr());
+            updateBgVoiceButton();
         }
 
         tvSelectedFormulaPill.setOnClickListener(v -> {
@@ -1654,8 +1676,18 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         storageManager.checkDailyReset();
+        state = storageManager.getState();
         selectTab(currentTabIndex);
-        if (state != null && state.settings != null && state.settings.voiceDhikrAutoStart
+        if (!bgVoiceReceiverRegistered) {
+            IntentFilter f = new IntentFilter();
+            f.addAction(BackgroundVoiceDhikrService.ACTION_VOICE_DHIKR_COUNTED);
+            f.addAction(BackgroundVoiceDhikrService.ACTION_BG_VOICE_STATE_CHANGED);
+            ContextCompat.registerReceiver(this, bgVoiceReceiver, f, ContextCompat.RECEIVER_NOT_EXPORTED);
+            bgVoiceReceiverRegistered = true;
+        }
+        updateBgVoiceButton();
+        if (!BackgroundVoiceDhikrService.isRunning()
+                && state != null && state.settings != null && state.settings.voiceDhikrAutoStart
                 && ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
                 && voiceDhikrEngine != null && !voiceDhikrEngine.isRunning()) {
             voiceDhikrEngine.start();
@@ -1665,6 +1697,12 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onPause() {
         super.onPause();
+        if (bgVoiceReceiverRegistered) {
+            try {
+                unregisterReceiver(bgVoiceReceiver);
+            } catch (Exception ignored) {}
+            bgVoiceReceiverRegistered = false;
+        }
         pauseCinemaGl();
         storageManager.saveStateSync();
         LeaderboardManager.syncUserScoreQuietly(this, state);
@@ -1757,6 +1795,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void ensureAudioPermissionAndStartVoice() {
+        if (BackgroundVoiceDhikrService.isRunning()) {
+            BackgroundVoiceDhikrService.stopService(this);
+            updateBgVoiceButton();
+        }
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.RECORD_AUDIO}, REQ_RECORD_AUDIO);
             return;
@@ -1764,6 +1806,45 @@ public class MainActivity extends AppCompatActivity {
         if (voiceDhikrEngine != null) {
             voiceDhikrEngine.start();
         }
+    }
+
+    private void toggleBgVoiceDhikr() {
+        haptics.lightTap();
+        if (BackgroundVoiceDhikrService.isRunning()) {
+            BackgroundVoiceDhikrService.stopService(this);
+            updateBgVoiceButton();
+            Toast.makeText(this, "تم إيقاف الذكر الصوتي في الخلفية", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        List<String> needed = new ArrayList<>();
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            needed.add(Manifest.permission.RECORD_AUDIO);
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            needed.add(Manifest.permission.POST_NOTIFICATIONS);
+        }
+        if (!needed.isEmpty()) {
+            ActivityCompat.requestPermissions(this, needed.toArray(new String[0]), REQ_BG_VOICE_PERMS);
+            return;
+        }
+        startBgVoiceServiceNow();
+    }
+
+    private void startBgVoiceServiceNow() {
+        if (voiceDhikrEngine != null && voiceDhikrEngine.isRunning()) {
+            voiceDhikrEngine.stop();
+        }
+        BackgroundVoiceDhikrService.startService(this);
+        updateBgVoiceButton();
+        Toast.makeText(this, "🟢 الذكر الصوتي يعمل الآن في الخلفية", Toast.LENGTH_SHORT).show();
+    }
+
+    private void updateBgVoiceButton() {
+        if (btnBgVoiceDhikr == null) return;
+        boolean running = BackgroundVoiceDhikrService.isRunning();
+        btnBgVoiceDhikr.setText(running ? "🟢 يعمل بالخلفية" : "🎙️ الذكر بالخلفية");
+        btnBgVoiceDhikr.setBackgroundResource(running ? R.drawable.bg_pill_emerald : R.drawable.bg_oasis_hud_pill);
     }
 
     private void checkAndShowMosqueChapterTransition() {
@@ -1870,6 +1951,12 @@ public class MainActivity extends AppCompatActivity {
                 }
             } else {
                 Toast.makeText(this, "يلزم السماح بالميكروفون لتفعيل الذكر الصوتي التلقائي 🎙️", Toast.LENGTH_LONG).show();
+            }
+        } else if (requestCode == REQ_BG_VOICE_PERMS) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                startBgVoiceServiceNow();
+            } else {
+                Toast.makeText(this, "يلزم السماح بالميكروفون لتفعيل الذكر الصوتي بالخلفية 🎙️", Toast.LENGTH_LONG).show();
             }
         } else if (requestCode == REQ_LOCATION) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
